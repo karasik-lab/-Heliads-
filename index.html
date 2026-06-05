@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ГЕЛИОС :: УДОС :: УСТАВ HELIADS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: #000000;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Courier New', 'Fira Code', 'Monaco', monospace;
+        }
+
+        .black-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 0;
+        }
+
+        .login-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 480px;
+            max-width: 88vw;
+            background: rgba(3, 2, 2, 0.96);
+            backdrop-filter: blur(8px);
+            border: 1px solid #6b1515;
+            box-shadow: 0 0 35px rgba(180, 0, 0, 0.35);
+            padding: 1.6rem 1.8rem 2rem;
+            z-index: 2;
+            border-radius: 3px;
+            transition: opacity 0.3s ease;
+        }
+
+        .udos-header {
+            text-align: center;
+            margin-bottom: 1.3rem;
+            border-bottom: 1px solid #571818;
+            padding-bottom: 0.7rem;
+        }
+
+        .udos-logo {
+            color: #aa3a3a;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-shadow: 0 0 6px #3f0000;
+        }
+
+        .udos-sub {
+            color: #7a4444;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            margin-top: 6px;
+        }
+
+        .detect-line {
+            background: #170808;
+            border-left: 3px solid #b33;
+            padding: 5px 10px;
+            font-size: 0.65rem;
+            color: #bb6a6a;
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group label {
+            display: block;
+            color: #a06a6a;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: #0a0505;
+            border: 1px solid #4f1818;
+            padding: 10px 12px;
+            color: #dfbaba;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #b33;
+            box-shadow: 0 0 6px #b33;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #2c1010;
+            border: 1px solid #7a1f1f;
+            padding: 10px;
+            color: #e0b0b0;
+            font-family: monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            margin-top: 0.3rem;
+        }
+
+        .login-btn:hover {
+            background: #4e1a1a;
+            border-color: #cf4a4a;
+            color: #ffe0e0;
+            box-shadow: 0 0 10px rgba(180, 0, 0, 0.5);
+        }
+
+        .error-message {
+            background: #170a0a;
+            border-left: 3px solid #a33;
+            padding: 8px 12px;
+            margin-bottom: 1.2rem;
+            font-size: 0.7rem;
+            color: #d98c8c;
+            display: none;
+        }
+
+        .footer {
+            font-size: 0.55rem;
+            text-align: center;
+            margin-top: 1.2rem;
+            color: #5e3a3a;
+            border-top: 1px solid #2f1515;
+            padding-top: 0.8rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 7px;
+            height: 13px;
+            background: #a33;
+            vertical-align: middle;
+            margin-left: 5px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .glitch-gif {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.85);
+            pointer-events: none;
+        }
+
+        .glitch-gif img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border: 2px solid #a33;
+            box-shadow: 0 0 30px rgba(180,0,0,0.6);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            backdrop-filter: blur(5px);
+        }
+
+        .loading-box {
+            text-align: center;
+            width: 400px;
+            max-width: 85vw;
+        }
+
+        .loading-box img {
+            width: 100%;
+            max-width: 350px;
+            border: 1px solid #6a1a1a;
+            box-shadow: 0 0 25px rgba(180,0,0,0.4);
+            margin-bottom: 1.5rem;
+        }
+
+        .loading-text {
+            color: #bb6a6a;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 4px;
+            background: #1a0a0a;
+            border: 1px solid #5e1f1f;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #b33;
+            box-shadow: 0 0 8px #b33;
+            transition: width 0.1s linear;
+        }
+
+        .loading-percent {
+            color: #7a4a4a;
+            font-size: 0.7rem;
+            margin-top: 8px;
+        }
+
+        .lore-main {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020101;
+            z-index: 10;
+            display: none;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .lore-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #0c0707cc;
+            border: 1px solid #752525;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .access-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #4a1a1a;
+            background: #0a0505;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #7a5454;
+            font-family: monospace;
+            font-size: 0.7rem;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            border-right: 1px solid #2a1010;
+        }
+
+        .tab-btn:hover {
+            background: #1f0c0c;
+            color: #c77;
+        }
+
+        .tab-btn.active {
+            background: #2c1010;
+            color: #e0a0a0;
+            border-bottom: 2px solid #b33;
+            margin-bottom: -1px;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1.8rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tab-content pre, .tab-content p, .tab-content li {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: #cfb5b5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .tab-content h3 {
+            color: #b55;
+            margin-bottom: 1rem;
+            border-left: 3px solid #b33;
+            padding-left: 10px;
+        }
+
+        .tab-content h4 {
+            color: #c77;
+            margin: 1.2rem 0 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .section-block {
+            margin-bottom: 1.8rem;
+            border-left: 2px solid #5a2a2a;
+            padding-left: 1rem;
+        }
+
+        .hierarchy-tree {
+            background: #0a0505;
+            border: 1px solid #5a2a2a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .tree-node {
+            text-align: center;
+            position: relative;
+        }
+
+        .tree-level {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .tree-card {
+            background: #110707;
+            border: 1px solid #7a2a2a;
+            border-radius: 6px;
+            padding: 8px 15px;
+            min-width: 160px;
+            margin: 5px;
+            text-align: center;
+            color: #e0b0b0;
+            font-size: 0.75rem;
+            box-shadow: 0 0 6px rgba(100,0,0,0.3);
+        }
+
+        .tree-card strong {
+            color: #d99;
+            font-size: 0.8rem;
+        }
+
+        .tree-card.sag {
+            border-color: #b33;
+            background: #1f0c0c;
+            box-shadow: 0 0 10px #b33;
+        }
+
+        .tree-card.special {
+            border-color: #a55;
+            border-style: dashed;
+        }
+
+        .connector-lines {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 5px 0 15px;
+            font-family: monospace;
+            color: #6a3a3a;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 700px) {
+            .tree-card { min-width: 120px; font-size: 0.65rem; }
+            .tab-content { padding: 1rem; }
+        }
+
+        .close-lore {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1f0a0a;
+            border: 1px solid #a33;
+            padding: 8px 18px;
+            cursor: pointer;
+            font-family: monospace;
+            color: #c77;
+            z-index: 20;
+        }
+
+        .close-lore:hover {
+            background: #3a1515;
+        }
+
+        .secret-area {
+            background: #0a0505;
+            border: 2px solid #6b1515;
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        .secret-header {
+            text-align: center;
+            color: #b77;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        .secret-input-group {
+            margin-bottom: 1rem;
+        }
+        .secret-input-group label {
+            display: block;
+            color: #a06a6a;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        .secret-input-group input {
+            width: 100%;
+            background: #050202;
+            border: 1px solid #4f1818;
+            padding: 8px 10px;
+            color: #dfbaba;
+            font-family: monospace;
+            outline: none;
+        }
+        .secret-btn {
+            background: #2c1010;
+            border: 1px solid #7a1f1f;
+            padding: 8px;
+            color: #e0b0b0;
+            font-family: monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            cursor: pointer;
+            width: 100%;
+        }
+        .secret-btn:hover {
+            background: #4e1a1a;
+            border-color: #cf4a4a;
+        }
+        .secret-error {
+            background: #170a0a;
+            border-left: 3px solid #a33;
+            padding: 6px 10px;
+            font-size: 0.65rem;
+            color: #d98c8c;
+            margin-top: 0.8rem;
+            display: none;
+        }
+        .secret-locked {
+            text-align: center;
+            color: #5a3a3a;
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            display: none;
+        }
+        .redacted {
+            background: #110505;
+            border: 2px solid #6b1515;
+            padding: 2rem;
+            text-align: center;
+            color: #b77;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="black-bg"></div>
+
+<div class="login-container" id="loginWindow">
+    <div class="udos-header">
+        <div class="udos-logo">[ УДОС ]</div>
+        <div class="udos-sub">Управляемая Дисковая Операционная Система</div>
+    </div>
+    <div class="detect-line">⚡ АРХИВ ГЕЛИОСА — ДОСТУП ПО КЛЮЧУ ⚡</div>
+    <div class="error-message" id="errorMsg">⛔ ОШИБКА АУТЕНТИФИКАЦИИ. ДОСТУП ЗАПРЕЩЁН.</div>
+    <div class="input-group">
+        <label>ИДЕНТИФИКАТОР СОТРУДНИКА</label>
+        <input type="text" id="loginInput" value="bio_04_helix" autocomplete="off">
+    </div>
+    <div class="input-group">
+        <label>КЛЮЧ ДОСТУПА / ПАРОЛЬ</label>
+        <input type="password" id="passwordInput" value="krasnoe_solnze_66" autocomplete="off">
+    </div>
+    <button class="login-btn" id="loginBtn">⟫ ВОЙТИ / ЗАПРОС АРХИВА ⟪</button>
+    <div class="footer">⚡ УДОС — Управляемая Дисковая Операционная Система ⚡<span class="cursor"></span></div>
+</div>
+
+<div class="glitch-gif" id="glitchGif">
+    <img src="0515(6).gif" alt="СБОЙ ДОСТУПА">
+</div>
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-box">
+        <img src="0515(6).gif" alt="ЗАГРУЗКА МОДУЛЕЙ">
+        <div class="loading-text">[ Управляемая Дисковая Операционная Система: инициализация ]</div>
+        <div class="progress-bar-container"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="loading-percent" id="loadingPercent">0%</div>
+    </div>
+</div>
+
+<div class="lore-main" id="loreMain">
+    <div class="lore-container">
+        <div class="access-tabs" id="accessTabs">
+            <button class="tab-btn" data-level="charter">📜 УСТАВ ЭКСПЕДИЦИИ «HELIADS»</button>
+            <button class="tab-btn" data-level="history">🏛️ ИСТОРИЯ КОМПЛЕКСА ГЕЛИОС</button>
+            <button class="tab-btn" data-level="secret">🔒 СЕКРЕТНЫЕ ДАННЫЕ</button>
+        </div>
+
+        <!-- УСТАВ HELIADS -->
+        <div class="tab-content" data-content="charter">
+            <h3>📜 УСТАВ ЭКСПЕДИЦИИ «HELIADS»</h3>
+            
+            <div class="section-block">
+                <h4>ГЛАВА I. ОБЩИЕ ПОЛОЖЕНИЯ</h4>
+                <pre>Heliads — экспедиционная группа, направленная из 2074 года
+в 2026 год с целью установления сотрудничества с корпорацией
+Eva Inc.
+
+Экспедиция Heliads является дочерним подразделением
+научно-исследовательского комплекса «Helios», специализирующегося
+на изучении солнечных аномалий, нестабильных объектов и связанных
+с ними последствий.
+
+Основной задачей экспедиции является исследование, анализ и
+документирование аномальных объектов и явлений, находящихся под
+контролем Eva Inc., а также сбор научных данных для их
+последующей передачи в комплекс «Helios».</pre>
+            </div>
+
+            <div class="section-block">
+                <h4>ЧАСТЬ II — ПРАВИЛА ЭКСПЕДИЦИИ «HELIADS»</h4>
+                <pre>1. Каждый сотрудник экспедиции обязан знать и соблюдать
+   общий устав Heliads, устав своего отдела и внутренние
+   протоколы комплекса «Helios».
+
+2. Каждый сотрудник обязан знать установленную иерархию
+   командования и действовать строго в соответствии с ней.
+
+3. Сотрудник обязан выполнять приказы офицерского состава
+   и вышестоящего командования без оспаривания и задержек.
+
+4. Запрещается игнорирование, саботаж или самовольное
+   изменение исполнения приказов.
+
+5. Запрещается самовольное использование снаряжения,
+   оборудования и служебных полномочий.
+
+6. Запрещается несанкционированное проникновение в зоны
+   с ограниченным или закрытым доступом.
+
+7. Запрещается любое проявление агрессии, конфликтов и
+   насилия между сотрудниками экспедиции.
+
+8. Запрещается задержание своих товарищей, за исключением
+   случаев, когда задерживающий является офицером или выше
+   по иерархии, а задерживаемый занимает более низкий ранг.
+   Исключение — действия спецотряда FDJ и Дипломатического
+   спецотдела.
+
+9. Дипломатический спецотдел является высшим надзорным
+   органом экспедиции Heliads и обладает приоритетом над
+   всеми остальными спецподразделениями и департаментами
+   комплекса «Helios».
+
+10. Нарушение устава, внутренних протоколов или приказов
+    рассматривается как дисциплинарное нарушение и влечёт
+    ответственность в соответствии с регламентом комплекса
+    «Helios».</pre>
+            </div>
+
+            <div class="section-block">
+                <h4>ЧАСТЬ III — СОВЕТ ДВУХ ЛИДЕРОВ</h4>
+                <pre>СДВ — высший руководящий орган экспедиции Heliads,
+состоящий из двух лидеров: научного и боевого департаментов.
+Боевой департамент сформирован на базе ГБР комплекса «Helios»
+и отвечает за оперативную безопасность и силовое реагирование.
+
+Совет определяет стратегию экспедиции, научные направления,
+меры безопасности, взаимодействие с внешними структурами
+(включая Eva Inc.), а также издаёт обязательные для исполнения
+приказы.
+
+Председатель СДВ является высшей исполнительной властью
+экспедиции и принимает окончательные решения в критических
+и спорных ситуациях. При этом отдельные решения могут быть
+пересмотрены или отменены в соответствии со скрытыми
+протоколами комплекса «Helios», недоступными персоналу
+экспедиции.
+
+Дипломатический спецотдел и FDJ не являются членами
+экспедиции Heliads. Это автономные оперативно-контрольные
+подразделения комплекса «Helios», направленные из будущего
+для поддержания порядка, надзора за протоколами и выполнения
+прямых поручений Совета Администрации Гелиос (САГ).
+
+Их полномочия выше внутренних структур экспедиции и не входят
+в цепочку командования СДВ.
+
+САГ — Совет Администрации Гелиос — высший управляющий орган
+комплекса «Helios», обладающий полной властью над всеми его
+структурами и экспедициями. Руководителем САГ является САГ-0,
+также известный как «Основатель», чья личность засекречена
+и обозначается как «???».</pre>
+            </div>
+
+            <div class="section-block">
+                <h4>ЧАСТЬ IV — ВНЕШНИЕ ПРАВИЛА</h4>
+                <pre>1. Каждый сотрудник экспедиции Heliads обязан соблюдать
+   правила проекта и поддерживать установленный порядок
+   взаимодействия внутри сообщества.
+
+2. Запрещается распространение или передача информации
+   с официальных серверов третьим лицам без разрешения
+   руководства.
+
+3. Запрещается разглашение сведений о фракции, подготовке,
+   этапах обучения и внутренних процессах экспедиции.
+
+4. Запрещается перенос конфликтов в каналы, не предназначенные
+   для этого.
+
+5. Запрещаются провокации, разжигание конфликтов и действия,
+   направленные на дестабилизацию сообщества.
+
+6. Каждый сотрудник обязан знать и соблюдать правила проекта.
+
+7. Каждый сотрудник обязан соблюдать RP-составляющую и
+   поддерживать атмосферу ролевого взаимодействия.
+
+8. Запрещается использование должности, статуса или полномочий
+   для обхода правил проекта.
+
+9. Запрещается душить своих товарищей правилами и уставами.
+   Помните: даже внутри экспедиции прежде всего оставайтесь
+   человеком.
+
+10. Запрещается создание посторонних, громких или мешающих
+    звуков в голосовых каналах.</pre>
+            </div>
+
+            <div class="section-block">
+                <h4>ЧАСТЬ V — ИЕРАРХИЯ ЭКСПЕДИЦИИ</h4>
+                <div class="hierarchy-tree">
+                    <div class="tree-node">
+                        <div class="tree-level">
+                            <div class="tree-card sag"><strong>САГ</strong><br>Совет Администрации Гелиос<br><span style="font-size:0.6rem;">(САГ-0 «Основатель»)</span></div>
+                        </div>
+                        <div class="connector-lines">│</div>
+                        <div class="tree-level" style="gap: 30px;">
+                            <div class="tree-card special"><strong>Дипломатический отдел</strong><br>Высший надзорный орган экспедиции</div>
+                            <div class="tree-card special"><strong>Отцы Судного дня (FDJ)</strong><br>Специальный боевой отдел</div>
+                        </div>
+                        <div class="connector-lines">│</div>
+                        <div class="tree-level">
+                            <div class="tree-card"><strong>Председатель Совета двух лидеров</strong><br>(не подчиняется спецотделам, подчиняется САГ)</div>
+                        </div>
+                        <div class="connector-lines">├──────────────┴──────────────┤</div>
+                        <div class="tree-level">
+                            <div class="tree-card"><strong>Лидер боевого департамента</strong></div>
+                            <div class="tree-card"><strong>Лидер научного департамента</strong></div>
+                        </div>
+                        <div class="connector-lines">├──────────────┴──────────────┤</div>
+                        <div class="tree-level">
+                            <div class="tree-card"><strong>Замы лидеров</strong><br>(заместители)</div>
+                        </div>
+                        <div class="connector-lines">│</div>
+                        <div class="tree-level">
+                            <div class="tree-card"><strong>Командующий состав</strong></div>
+                        </div>
+                        <div class="connector-lines">│</div>
+                        <div class="tree-level">
+                            <div class="tree-card"><strong>Офицерский состав</strong></div>
+                        </div>
+                        <div class="connector-lines">│</div>
+                        <div class="tree-level">
+                            <div class="tree-card"><strong>Рядовой состав</strong></div>
+                        </div>
+                        <div class="connector-lines">│</div>
+                        <div class="tree-level">
+                            <div class="tree-card"><strong>Кадетский корпус</strong></div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; color:#6a4a4a; font-size:0.65rem; margin-top: 1rem;">
+                        ⚡ Иерархия строга, приказы не обсуждаются.
+                        Полномочия FDJ и Дипломатического отдела выше
+                        внутренних структур.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЧАСТЬ VI — НАКАЗАНИЯ -->
+            <div class="section-block">
+                <h4>ЧАСТЬ VI — НАКАЗАНИЯ</h4>
+                <pre>═══════════════════════════════════════════════════════════════
+【 ВИДЫ НАКАЗАНИЙ 】
+───────────────────────────────────────────────────────────────
+• ВЫГОВОР — дисциплинарное взыскание, фиксируется в личном деле.
+• СТРАЙК — предупреждение о недопустимости повторных нарушений.
+
+⚠ Данные виды наказаний (выговор и страйк) применяются ТОЛЬКО
+   к следующим категориям:
+   — Кадетский корпус
+   — Председатель СДВ
+   — САГ (Совет Администрации Гелиос)
+
+═══════════════════════════════════════════════════════════════
+【 СИСТЕМА НАКОПЛЕНИЯ 】
+───────────────────────────────────────────────────────────────
+• 3 ВЫГОВОРА = 1 СТРАЙК
+• 2 СТРАЙКА = УВОЛЬНЕНИЕ
+
+═══════════════════════════════════════════════════════════════
+【 ЧС ФРАКЦИИ 】
+───────────────────────────────────────────────────────────────
+• При особо грубом нарушении — статус «ЧС фракции».
+• Последствия: немедленное увольнение + запрет на вступление
+  в экспедицию на срок от 60 до 99999 дней.
+• ЧС фракции могут получить ВСЕ сотрудники, независимо от ранга.
+
+═══════════════════════════════════════════════════════════════
+【 ПСЖ 】
+───────────────────────────────────────────────────────────────
+• Уход по собственному желанию. После одобрения — исключение.
+
+═══════════════════════════════════════════════════════════════
+【 УХОД В ОТСТАВКУ 】
+───────────────────────────────────────────────────────────────
+• ТОЛЬКО ДЛЯ КЛЮЧЕВЫХ ЛИЦ (от КМД и выше).
+• Сотрудник остаётся при должности, но уходит в длительный отпуск.
+• При возвращении — испытательный срок с временным заместителем.
+• Председатель СДВ НЕ МОЖЕТ УЙТИ В ОТСТАВКУ.
+
+═══════════════════════════════════════════════════════════════
+⚠ ВСЕ НАКАЗАНИЯ ФИКСИРУЮТСЯ В СИСТЕМЕ УДОС.
+═══════════════════════════════════════════════════════════════</pre>
+            </div>
+
+            <!-- ЧАСТЬ VII — КАДЕТСКИЙ КОРПУС -->
+            <div class="section-block">
+                <h4>ЧАСТЬ VII — КАДЕТСКИЙ КОРПУС</h4>
+                <pre>═══════════════════════════════════════════════════════════════
+【 ОТВЕТСТВЕННОСТЬ 】
+───────────────────────────────────────────────────────────────
+• За кадетский корпус отвечает ПРЕДСЕДАТЕЛЬ СДВ лично до момента
+  поступления кадета в департамент на обучение.
+• После поступления — ответственность переходит к департаменту.
+
+═══════════════════════════════════════════════════════════════
+【 ИСПЫТАТЕЛЬНЫЙ СРОК 】
+───────────────────────────────────────────────────────────────
+• Длительность: 1 НЕДЕЛЯ.
+• Норма: 2 ЧАСА 30 МИНУТ нахождения на связи/выполнения задач.
+
+═══════════════════════════════════════════════════════════════
+【 НЕВЫПОЛНЕНИЕ НОРМЫ 】
+───────────────────────────────────────────────────────────────
+• Если кадет НЕ выполнил норму и НЕ предоставил уважительную
+  причину — он получает СТРАЙК и НАЧИНАЕТ ИСПЫТАТЕЛЬНУЮ НЕДЕЛЮ
+  ЗАНОВО.
+• Повторное невыполнение ведёт к увольнению (ЧАСТЬ VI).
+
+═══════════════════════════════════════════════════════════════
+【 УСПЕШНОЕ ПРОХОЖДЕНИЕ 】
+───────────────────────────────────────────────────────────────
+• Кадет получает право выбрать Академию: Боевую или Научную.
+• На время обучения сохраняет статус кадета.
+
+═══════════════════════════════════════════════════════════════
+【 УВАЖИТЕЛЬНЫЕ ПРИЧИНЫ 】
+───────────────────────────────────────────────────────────────
+• Болезнь, семейные обстоятельства, технические проблемы.
+• Решение принимает Председатель СДВ.
+
+═══════════════════════════════════════════════════════════════
+⚠ ВСЕ КАДЕТЫ ОБЯЗАНЫ ОЗНАКОМИТЬСЯ С УСТАВОМ.
+═══════════════════════════════════════════════════════════════</pre>
+            </div>
+        </div>
+
+        <!-- ИСТОРИЯ ГЕЛИОСА — ТЕПЕРЬ ТОЖЕ С ПАРОЛЕМ (ложный доступ) -->
+        <div class="tab-content" data-content="history" id="historyTabContent">
+            <h3>🏛️ ИСТОРИЯ КОМПЛЕКСА «ГЕЛИОС»</h3>
+            <div class="secret-area" id="historySecretArea">
+                <div class="secret-header">[ ДОСТУП К ИСТОРИЧЕСКОМУ АРХИВУ ЗАКРЫТ ]</div>
+                <div class="secret-warning" style="background:#1a0a0a; border-left:3px solid #a33; padding:8px 12px; font-size:0.7rem; color:#d88; margin-bottom:1.2rem;">
+                    ⚠️ ДАННЫЙ РАЗДЕЛ СОДЕРЖИТ МАТЕРИАЛЫ ПОВЫШЕННОЙ СЕКРЕТНОСТИ.<br>
+                    ДОСТУП ТОЛЬКО ПО СПЕЦИАЛЬНОМУ РАЗРЕШЕНИЮ САГ-0.
+                </div>
+                <div class="secret-input-group">
+                    <label>КЛЮЧ-ПАРОЛЬ ДОСТУПА К ИСТОРИЧЕСКОМУ АРХИВУ</label>
+                    <input type="password" id="historyPassword" placeholder="••••••••" autocomplete="off">
+                </div>
+                <button class="secret-btn" id="historySubmitBtn">⟫ ВЕРИФИЦИРОВАТЬ И ПОЛУЧИТЬ ДОСТУП ⟪</button>
+                <div class="secret-error" id="historyErrorMsg">❌ НЕВЕРНЫЙ КЛЮЧ. ДОСТУП ЗАПРЕЩЁН. ИНЦИДЕНТ ЗАЛОГИРОВАН.</div>
+                <div class="secret-locked" id="historyLockedMsg">⛔ СИСТЕМА БЕЗОПАСНОСТИ АКТИВИРОВАНА. ПОВТОРНЫЕ ПОПЫТКИ ЗАБЛОКИРОВАНЫ.</div>
+            </div>
+            <div style="margin-top: 1rem; text-align: center; font-size:0.7rem; color:#6a4a4a;">
+                [ Полная история комплекса находится в закрытом секторе УДОС ]
+            </div>
+        </div>
+
+        <!-- СЕКРЕТНЫЕ ДАННЫЕ (ложный доступ) -->
+        <div class="tab-content" data-content="secret" id="secretTabContent">
+            <h3>🔒 СЕКТОР ПОВЫШЕННОЙ СЕКРЕТНОСТИ</h3>
+            <div class="secret-area">
+                <div class="secret-header">[ ВХОД ТРЕБУЕТ СПЕЦИАЛЬНОГО КЛЮЧА ]</div>
+                <div class="secret-input-group">
+                    <label>КЛЮЧ-ПАРОЛЬ ДОСТУПА К СЕКРЕТНЫМ МАТЕРИАЛАМ</label>
+                    <input type="password" id="secretPassword" placeholder="••••••••" autocomplete="off">
+                </div>
+                <button class="secret-btn" id="secretSubmitBtn">⟫ ВЕРИФИЦИРОВАТЬ И ПОЛУЧИТЬ ДОСТУП ⟪</button>
+                <div class="secret-error" id="secretErrorMsg">❌ НЕВЕРНЫЙ КЛЮЧ. ДОСТУП ЗАПРЕЩЁН. ИНЦИДЕНТ ЗАЛОГИРОВАН.</div>
+                <div class="secret-locked" id="secretLockedMsg">⛔ СИСТЕМА БЕЗОПАСНОСТИ АКТИВИРОВАНА. ПОВТОРНЫЕ ПОПЫТКИ ЗАБЛОКИРОВАНЫ.</div>
+            </div>
+            <div style="margin-top: 1rem; text-align: center; font-size: 0.7rem; color:#6a4a4a;">[ Рассекречивание только по решению САГ-0 ]</div>
+        </div>
+    </div>
+    <button class="close-lore" id="closeLoreBtn">⨯ ВЫЙТИ ИЗ АРХИВА</button>
+</div>
+
+<script>
+    const VALID_LOGIN = "bio_04_helix";
+    const VALID_PASS = "krasnoe_solnze_66";
+
+    const loginWindow = document.getElementById('loginWindow');
+    const loginInput = document.getElementById('loginInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const glitchGif = document.getElementById('glitchGif');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const progressFill = document.getElementById('progressFill');
+    const loadingPercent = document.getElementById('loadingPercent');
+    const loreMain = document.getElementById('loreMain');
+    const closeLoreBtn = document.getElementById('closeLoreBtn');
+
+    // Секретные данные (первый блок)
+    let secretAttempts = 0;
+    let lockedUntil = null;
+
+    // История (второй блок) — свои счётчики
+    let historyAttempts = 0;
+    let historyLockedUntil = null;
+
+    function showGlitch() {
+        glitchGif.style.display = "flex";
+        setTimeout(() => { glitchGif.style.display = "none"; }, 600);
+    }
+
+    function startLoading(callback) {
+        loadingOverlay.style.display = "flex";
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += Math.floor(Math.random() * 7) + 3;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                setTimeout(() => {
+                    loadingOverlay.style.display = "none";
+                    if (callback) callback();
+                }, 500);
+            }
+            progressFill.style.width = progress + "%";
+            loadingPercent.innerText = progress + "%";
+        }, 120);
+    }
+
+    function attemptLogin() {
+        const enteredLogin = loginInput.value.trim();
+        const enteredPass = passwordInput.value.trim();
+        if (enteredLogin === VALID_LOGIN && enteredPass === VALID_PASS) {
+            errorMsg.style.display = "none";
+            loginWindow.style.opacity = "0";
+            setTimeout(() => {
+                loginWindow.style.display = "none";
+                startLoading(() => {
+                    loreMain.style.display = "block";
+                    document.body.style.overflow = "auto";
+                    initTabs();
+                });
+            }, 300);
+        } else {
+            showGlitch();
+            errorMsg.style.display = "block";
+            loginWindow.style.transform = "translate(-50%, -50%) translateX(4px)";
+            setTimeout(() => { loginWindow.style.transform = "translate(-50%, -50%)"; }, 100);
+            loginInput.value = "";
+            passwordInput.value = "";
+            setTimeout(() => { errorMsg.style.display = "none"; }, 300);
+        }
+    }
+
+    // Инициализация секретного раздела (первый)
+    function initSecretSection() {
+        const secretInput = document.getElementById('secretPassword');
+        const secretBtn = document.getElementById('secretSubmitBtn');
+        const secretError = document.getElementById('secretErrorMsg');
+        const secretLocked = document.getElementById('secretLockedMsg');
+        if (!secretBtn) return;
+
+        function updateUI() {
+            if (lockedUntil && Date.now() < lockedUntil) {
+                secretInput.disabled = true;
+                secretBtn.disabled = true;
+                secretLocked.style.display = "block";
+                secretError.style.display = "none";
+            } else {
+                if (lockedUntil && Date.now() >= lockedUntil) {
+                    lockedUntil = null;
+                    secretAttempts = 0;
+                }
+                secretInput.disabled = false;
+                secretBtn.disabled = false;
+                secretLocked.style.display = "none";
+                secretError.style.display = "none";
+            }
+        }
+
+        function handleSecret() {
+            if (lockedUntil && Date.now() < lockedUntil) {
+                secretLocked.style.display = "block";
+                return;
+            }
+            const key = secretInput.value.trim();
+            if (key === "") {
+                secretError.innerText = "❌ ПОЛЕ ПУСТО. ДОСТУП ЗАПРЕЩЁН.";
+                secretError.style.display = "block";
+                return;
+            }
+            secretAttempts++;
+            if (secretAttempts >= 3) {
+                lockedUntil = Date.now() + 15 * 60 * 1000;
+                updateUI();
+                secretError.style.display = "none";
+                secretLocked.style.display = "block";
+                secretInput.value = "";
+                showGlitch();
+                return;
+            }
+            secretError.innerText = `❌ НЕВЕРНЫЙ КЛЮЧ. ПОПЫТКА ${secretAttempts} ИЗ 3. ДОСТУП ЗАПРЕЩЁН.`;
+            secretError.style.display = "block";
+            secretInput.value = "";
+            const area = document.querySelector('#secretTabContent .secret-area');
+            if (area) {
+                area.style.borderColor = "#a33";
+                setTimeout(() => { if(area) area.style.borderColor = "#6b1515"; }, 300);
+            }
+        }
+
+        secretBtn.addEventListener('click', handleSecret);
+        if(secretInput) secretInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleSecret(); });
+        updateUI();
+    }
+
+    // Инициализация раздела истории (второй блок с паролем)
+    function initHistorySection() {
+        const historyInput = document.getElementById('historyPassword');
+        const historyBtn = document.getElementById('historySubmitBtn');
+        const historyError = document.getElementById('historyErrorMsg');
+        const historyLocked = document.getElementById('historyLockedMsg');
+        if (!historyBtn) return;
+
+        function updateUI() {
+            if (historyLockedUntil && Date.now() < historyLockedUntil) {
+                historyInput.disabled = true;
+                historyBtn.disabled = true;
+                historyLocked.style.display = "block";
+                historyError.style.display = "none";
+            } else {
+                if (historyLockedUntil && Date.now() >= historyLockedUntil) {
+                    historyLockedUntil = null;
+                    historyAttempts = 0;
+                }
+                historyInput.disabled = false;
+                historyBtn.disabled = false;
+                historyLocked.style.display = "none";
+                historyError.style.display = "none";
+            }
+        }
+
+        function handleHistory() {
+            if (historyLockedUntil && Date.now() < historyLockedUntil) {
+                historyLocked.style.display = "block";
+                return;
+            }
+            const key = historyInput.value.trim();
+            if (key === "") {
+                historyError.innerText = "❌ ПОЛЕ ПУСТО. ДОСТУП ЗАПРЕЩЁН.";
+                historyError.style.display = "block";
+                return;
+            }
+            historyAttempts++;
+            if (historyAttempts >= 3) {
+                historyLockedUntil = Date.now() + 15 * 60 * 1000;
+                updateUI();
+                historyError.style.display = "none";
+                historyLocked.style.display = "block";
+                historyInput.value = "";
+                showGlitch();
+                return;
+            }
+            historyError.innerText = `❌ НЕВЕРНЫЙ КЛЮЧ. ПОПЫТКА ${historyAttempts} ИЗ 3. ДОСТУП ЗАПРЕЩЁН.`;
+            historyError.style.display = "block";
+            historyInput.value = "";
+            const area = document.querySelector('#historyTabContent .secret-area');
+            if (area) {
+                area.style.borderColor = "#a33";
+                setTimeout(() => { if(area) area.style.borderColor = "#6b1515"; }, 300);
+            }
+        }
+
+        historyBtn.addEventListener('click', handleHistory);
+        if(historyInput) historyInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleHistory(); });
+        updateUI();
+    }
+
+    function switchTab(level) {
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(c => c.classList.remove('active'));
+        const target = document.querySelector(`.tab-content[data-content="${level}"]`);
+        if (target) target.classList.add('active');
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(t => {
+            if (t.getAttribute('data-level') === level) t.classList.add('active');
+            else t.classList.remove('active');
+        });
+        if (level === 'secret') initSecretSection();
+        if (level === 'history') initHistorySection();
+    }
+
+    function initTabs() {
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const level = tab.getAttribute('data-level');
+                switchTab(level);
+            });
+        });
+        switchTab('charter');
+    }
+
+    loginBtn.addEventListener('click', attemptLogin);
+    loginInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') attemptLogin(); });
+    passwordInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') attemptLogin(); });
+    closeLoreBtn.addEventListener('click', () => {
+        loreMain.style.display = "none";
+        loginWindow.style.display = "block";
+        loginWindow.style.opacity = "1";
+        document.body.style.overflow = "hidden";
+        loginInput.value = VALID_LOGIN;
+        passwordInput.value = VALID_PASS;
+        errorMsg.style.display = "none";
+        // Сброс состояний секретных разделов при выходе (блокировки остаются в памяти сессии)
+    });
+</script>
+</body>
+</html>
